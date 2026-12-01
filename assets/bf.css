@@ -92,12 +92,13 @@ body.template--product .product-v2 .pdp-upsell__badge.pdp-upsell__badge--bf { ba
 .header__menu-item.mega-menu-v2-bf-link { font-weight: 700 !important; text-decoration: none !important; }
 .header__menu-item.mega-menu-v2-bf-link { padding: 0 14px !important; }
 
-/* Avada volume widget header: solid black in Black Friday mode, countdown on the right */
+/* Avada volume widget header in campaign mode: semi-transparent black (same as the
+   header bar above the theme's own bundle tiles), countdown on the right */
 .product-section[data-bf-title] .Avada-Volume__Header {
   position: relative;
-  background: #000 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   padding-right: 140px !important;
 }
 .product-v2 .Avada-Volume__Header .avada-bf-timer {
