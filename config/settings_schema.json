@@ -1494,41 +1494,55 @@
     ]
   },
   {
-    "name": "Black Friday",
+    "name": "Campaign (bundle deals)",
     "settings": [
       {
         "type": "checkbox",
         "id": "bf_enabled",
         "label": "Black Friday mode",
         "default": true,
-        "info": "One switch for everything below: the announcement bar becomes one fixed Black Friday line with a countdown, the bundle tiles on product pages are titled 'Black Friday Sale' and get the countdown, and every product in the Black Friday collection gets a black badge. Off = the normal theme."
+        "info": "Campaign mode for the bundle tiles on product pages: they get the title, message and label below (and the countdown while a date below is ahead). Use the two switches below for the announcement bar and the product-card badges. Off = the normal theme."
+      },
+      {
+        "type": "checkbox",
+        "id": "bf_bar",
+        "label": "Campaign line in the announcement bar",
+        "default": false,
+        "info": "On: the announcement bar becomes one fixed line (title · message · countdown) and the first category pill on the homepage links to the campaign collection. Off: the normal rotating announcement bar."
+      },
+      {
+        "type": "checkbox",
+        "id": "bf_badges",
+        "label": "Badges on product cards",
+        "default": false,
+        "info": "On: every product in the campaign collection below gets the black badge on its product cards."
       },
       {
         "type": "text",
         "id": "bf_title",
         "label": "Title",
-        "default": "Black Friday Sale",
+        "default": "December Bundles",
         "info": "Announcement bar, and the title of the Avada bundle widget on product pages."
       },
       {
         "type": "text",
         "id": "bf_message",
         "label": "Message",
-        "default": "Up to 60% off · +1 free deals",
+        "default": "Bundle up and save",
         "info": "Announcement bar (desktop) and the black tile on product pages."
       },
       {
         "type": "text",
         "id": "bf_title_mobile",
         "label": "Title on phones",
-        "default": "Black Friday",
+        "default": "December Bundles",
         "info": "The announcement bar is one line on phones: this short title, the short message and the timer."
       },
       {
         "type": "text",
         "id": "bf_message_mobile",
         "label": "Message on phones",
-        "default": "Up to 60% off"
+        "default": "Bundle up and save"
       },
       {
         "type": "url",
@@ -1540,14 +1554,14 @@
         "type": "text",
         "id": "bf_pdp_title",
         "label": "Title of the black tile above the bundle tiles",
-        "default": "Black Friday Deals",
+        "default": "December Bundles",
         "info": "Product page. The message above is shown under it, the countdown on the right."
       },
       {
         "type": "text",
         "id": "bf_offer_badge_text",
         "label": "Label on the bundle tiles",
-        "default": "Black Friday offer",
+        "default": "December deal",
         "info": "Replaces 'Most popular' and 'Best value' while Black Friday mode is on."
       },
       {
@@ -1559,7 +1573,7 @@
         "type": "checkbox",
         "id": "bf_daily",
         "label": "Daily countdown to midnight",
-        "default": true,
+        "default": false,
         "info": "On: the timer counts down to 00:00 (shop time zone) and starts again every day; the deadlines below are ignored. Off: the timer uses the deadlines."
       },
       {

@@ -467,7 +467,7 @@
         {%- assign lbl = s[lbl_key] -%}
         {%- assign url = s[url_key] -%}
         {%- comment -%} Black Friday mode (theme settings): the first pill becomes the Black Friday collection {%- endcomment -%}
-        {%- if i == 1 and settings.bf_enabled and s.bf_first_cat -%}
+        {%- if i == 1 and settings.bf_enabled and settings.bf_bar and s.bf_first_cat -%}
           {%- capture lbl -%}{%- render 'bf-text', key: 'title_mobile' -%}{%- endcapture -%}
           {%- assign lbl = lbl | default: 'Black Friday' -%}
           {%- assign bf_cat_handle = settings.bf_collection_handle | default: 'black-friday-sale' -%}
