@@ -537,7 +537,7 @@
               </span>
           {%- else -%}
             {% for tag in tags %}
-              {% if tag == 'sale' and bf_in != true %}
+              {% if tag == 'sale' and bf_in != true and settings.show_sale_badges %}
                 <span
                   id="Badge-{{ section_id }}-{{ card_product.id }}"
                   class="badge badge--bottom-left"
@@ -569,7 +569,7 @@
             {%- if badge_prefix == 'uci' -%}{% continue %}{%- endif -%}
             {%- comment -%} the metafield "Bundle" badge is dropped when the "Bundle sale" badge already says it {%- endcomment -%}
             {%- assign badge_lc = badge | downcase | strip -%}
-            {%- if badge_lc == 'bundle' and is_bundle and percent >= 10 -%}{% continue %}{%- endif -%}
+            {%- if badge_lc == 'bundle' and is_bundle and percent >= 10 and settings.show_sale_badges -%}{% continue %}{%- endif -%}
             {%- comment -%} a metafield "New" badge is dropped when the automatic / tag New badge is already shown {%- endcomment -%}
             {%- assign new_text_lc = settings.new_badge_text | default: 'New' | downcase | strip -%}
             {%- if new_shown and badge_lc == new_text_lc or new_shown and badge_lc == 'new' -%}{% continue %}{%- endif -%}
@@ -591,8 +591,8 @@
                 </span>
             {% endunless %}
           {% endfor %}
-          {% comment %} Sale badge only from 10% off: small discounts signal little and clutter the tile. Bundles say "Bundle sale". {% endcomment %}
-          {% if percent >= 10 %}
+          {% comment %} Sale badges can be switched off in Theme settings > Badges (show_sale_badges). Sale badge only from 10% off: small discounts signal little and clutter the tile. Bundles say "Bundle sale". {% endcomment %}
+          {% if percent >= 10 and settings.show_sale_badges %}
             <span
               id="Badge-{{ section_id }}-{{ card_product.id }}"
               class="badge badge--bottom-left uppercase mr-[6px]"
