@@ -14,7 +14,7 @@
     {%- capture bf_do -%}{%- render 'bf-text', key: 'offer_badge' -%}{%- endcapture -%}
     data-bf-title="{{ bf_dt | escape_once }}"
     data-bf-label="{{ bf_dl | escape_once }}"
-    data-bf-offer="{{ bf_do | escape_once }}"
+    {%- if settings.bf_tile_badges %} data-bf-offer="{{ bf_do | escape_once }}"{% endif %}
     data-bf-d1="{{ settings.bf_deadline_1 | escape }}"
     data-bf-d2="{{ settings.bf_deadline_2 | escape }}"
     data-bf-d3="{{ settings.bf_deadline_3 | escape }}"
