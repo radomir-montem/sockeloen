@@ -354,6 +354,14 @@ if (!customElements.get('sticky-atc-v2')) {
          language instead of hardcoded English. */
       var section = badge.closest('[data-uci-badge-text]');
       badge.textContent = (section && section.dataset.uciBadgeText) || 'Most popular';
+      /* Same as the theme's own bundle tiles: when the widget shows more than
+         one badge, the last option (the biggest bundle) reads "Best value". */
+      var item = badge.closest('.Avada-Volume__Item');
+      var list = item && item.parentElement;
+      if (list && section && section.dataset.badgeValueText) {
+        var badged = Array.prototype.filter.call(list.children, function (it) { return it.querySelector('.Avada-VolumeBoxBadge'); });
+        if (badged.length > 1 && badged[badged.length - 1] === item) badge.textContent = section.dataset.badgeValueText;
+      }
       /* Black Friday mode: the label reads "Black Friday offer" in black */
       var bf = bfSection();
       if (bf && (bf.dataset.bfOffer || '').trim()) {
