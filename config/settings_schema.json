@@ -1558,6 +1558,13 @@
         "info": "Product page. The message above is shown under it, the countdown on the right."
       },
       {
+        "type": "checkbox",
+        "id": "bf_tile_badges",
+        "label": "Campaign label on the bundle tiles",
+        "default": false,
+        "info": "On: both bundle tiles show the label below in black. Off: the normal grey 'Most popular' / 'Best value' badges."
+      },
+      {
         "type": "text",
         "id": "bf_offer_badge_text",
         "label": "Label on the bundle tiles",
