@@ -42,7 +42,7 @@
 {% assign soldout = card_product.available %}
 {%- comment -%} Black Friday mode (theme settings > Black Friday): is this product in the Black Friday collection? Then its card shows that badge and no other. {%- endcomment -%}
 {%- assign bf_in = false -%}
-{%- if settings.bf_enabled and card_product.available -%}
+{%- if settings.bf_enabled and settings.bf_badges and card_product.available -%}
   {%- assign bf_handle = settings.bf_collection_handle | default: 'black-friday-sale' -%}
   {%- for bf_c in product.collections -%}
     {%- if bf_c.handle == bf_handle -%}{%- assign bf_in = true -%}{%- break -%}{%- endif -%}

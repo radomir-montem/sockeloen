@@ -147,7 +147,7 @@
   </style>
 {% endif %}
 
-{%- if settings.bf_enabled -%}
+{%- if settings.bf_enabled and settings.bf_bar -%}
   {%- comment -%}
     Black Friday mode (theme settings > Black Friday): one fixed line, no
     rotation, no block texts: title · message · countdown, linking to the
@@ -307,7 +307,15 @@
     cycling entirely in sale mode: the first bar stays permanently
     visible and its marquee scrolls without ever being interrupted.
   {%- endcomment -%}
-  {%- if settings.bf_enabled or section.settings.sale_mode == false -%}
+  {%- liquid
+    assign ann_rotate = false
+    if section.settings.sale_mode == false
+      assign ann_rotate = true
+    elsif settings.bf_enabled and settings.bf_bar
+      assign ann_rotate = true
+    endif
+  -%}
+  {%- if ann_rotate -%}
     (function(){
       var root = document.getElementById('announcement-bar');
       var track = root && root.querySelector('.ann-rotator__track');
