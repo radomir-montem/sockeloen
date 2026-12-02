@@ -1703,6 +1703,13 @@
         "default": "#cc9f24"
       },
       {
+        "type": "checkbox",
+        "id": "show_sale_badges",
+        "label": "Show 'Sale' badges on product cards",
+        "info": "Off = no 'Sale', 'Bundle sale' or 'On sale' badge on the product cards anywhere on the site. Prices, 'New', 'Sold out' and your own product badges stay as they are.",
+        "default": false
+      },
+      {
         "type": "color",
         "id": "sale_badge_color",
         "label": "On sale badge color",
