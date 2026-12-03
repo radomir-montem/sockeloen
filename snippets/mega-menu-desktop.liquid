@@ -225,7 +225,12 @@
                             collections just get all products followed by the
                             shop-all tile as the last card.
                           {%- endcomment -%}
-                          {%- for product in sub_coll.products limit: 9 -%}
+                          {%- comment -%} Products tagged "hide-megamenu" are skipped here (they stay in the collection). {%- endcomment -%}
+                          {%- assign mm_shown = 0 -%}
+                          {%- for product in sub_coll.products limit: 20 -%}
+                            {%- if product.tags contains 'hide-megamenu' -%}{%- continue -%}{%- endif -%}
+                            {%- if mm_shown >= 9 -%}{%- break -%}{%- endif -%}
+                            {%- assign mm_shown = mm_shown | plus: 1 -%}
                             <a class="mega-menu-v2-card" href="{{ product.url }}">
                               <div class="mega-menu-v2-card-img">
                                 {%- if product.featured_image != blank -%}

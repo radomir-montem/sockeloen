@@ -234,7 +234,11 @@
                x-show="activeMenu == {{ outer_loop_i }} && activeSubMenu == {{ sub_uid }}"
                x-cloak>
             <div class="mobile-menu__submenu-body">
-              {%- for product in mob2_coll.products limit: 9 -%}
+              {%- assign mob_shown = 0 -%}
+              {%- for product in mob2_coll.products limit: 20 -%}
+                {%- if product.tags contains 'hide-megamenu' -%}{%- continue -%}{%- endif -%}
+                {%- if mob_shown >= 9 -%}{%- break -%}{%- endif -%}
+                {%- assign mob_shown = mob_shown | plus: 1 -%}
                 <a class="mobile-menu__submenu-row" href="{{ product.url }}">
                   <div class="mobile-menu__submenu-img">
                     {%- if product.featured_image != blank -%}
