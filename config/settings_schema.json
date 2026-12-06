@@ -1869,7 +1869,7 @@
         "id": "free_shipping",
         "label": "Free Shipping",
         "info": "Should match the free shipping threshold configured in Settings > Shipping and delivery for this market — this value is only used to render the progress bar, it does not control actual shipping rates. This setting can be set to a different value per market via the market switcher at the top of the theme editor.",
-        "default": 60
+        "default": 85
       },
       {
         "type": "number",

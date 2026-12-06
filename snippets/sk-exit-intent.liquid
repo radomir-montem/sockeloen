@@ -107,7 +107,7 @@
   var box = document.getElementById('shipment-message-v2');
   var threshold = box ? parseFloat(box.getAttribute('data-threshold')) : NaN;
   var zone = country === 'NL' ? 'NL' : country === 'BE' ? 'BE' : /^(AT|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|PL|PT|RO|SK|SI|ES|SE)$/.test(country) ? 'EU' : /^(AE|AU|CA|CH|GB|HK|IL|JP|KR|MY|NO|NZ|SG|US)$/.test(country) ? 'INT' : 'ROW';
-  if (isNaN(threshold)) threshold = zone === 'INT' ? 100 : zone === 'ROW' ? 150 : 75;
+  if (isNaN(threshold)) threshold = zone === 'INT' ? 100 : zone === 'ROW' ? 150 : 85;
 
   // ---- teksten (4 talen) — korte WhatsApp-berichten: 1 emoji per bericht, enters als echte chatregels ----
   var T = {
@@ -187,9 +187,9 @@
   // ---- levertekst (zelfde logica als onder de koopknop: NL-tijd, cutoff 15:00, werkdagen) ----
   // ---- levertekst: zelfde cutoff/werkdag-logica als onder de koopknop (NL-tijd, 15:00), verzendmethodes + kosten per zone uit het Shopify-verzendprofiel ----
   var SHIP = { // min/max = werkdagen na verzenddag; price(cart) → bedrag, 0 = gratis, null = niet beschikbaar
-    NL:  { standard: { min: 1, max: 2, freeFrom: 75, price: function (c) { return c >= 75 ? 0 : 5.99; } } },
-    BE:  { express: { min: 1, max: 1, price: function () { return 5.99; } }, standard: { min: 2, max: 3, freeFrom: 75, price: function (c) { return c >= 75 ? 0 : null; } } },
-    EU:  { express: { min: 2, max: 7, price: function () { return 9.99; } }, standard: { min: 2, max: 10, freeFrom: 75, price: function (c) { return c >= 75 ? 0 : null; } } },
+    NL:  { standard: { min: 1, max: 2, freeFrom: 85, price: function (c) { return c >= 85 ? 0 : 5.99; } } },
+    BE:  { express: { min: 1, max: 1, price: function () { return 5.99; } }, standard: { min: 2, max: 3, freeFrom: 85, price: function (c) { return c >= 85 ? 0 : null; } } },
+    EU:  { express: { min: 2, max: 7, price: function () { return 9.99; } }, standard: { min: 2, max: 10, freeFrom: 85, price: function (c) { return c >= 85 ? 0 : null; } } },
     INT: { express: { min: 2, max: 3, freeFrom: 150, price: function (c) { return c >= 150 ? 0 : c >= 100 ? 9.99 : 27.99; } }, standard: { min: 14, max: 18, freeFrom: 100, price: function (c) { return c >= 100 ? 0 : 17.99; } } },
     ROW: { standard: { min: 2, max: 18, freeFrom: 150, price: function (c) { return c >= 150 ? 0 : 19.99; } } }
   };
