@@ -1703,13 +1703,6 @@
         "default": "#cc9f24"
       },
       {
-        "type": "checkbox",
-        "id": "show_sale_badges",
-        "label": "Show 'Sale' badges on product cards",
-        "info": "Off = no 'Sale', 'Bundle sale' or 'On sale' badge on the product cards anywhere on the site. Prices, 'New', 'Sold out' and your own product badges stay as they are.",
-        "default": false
-      },
-      {
         "type": "color",
         "id": "sale_badge_color",
         "label": "On sale badge color",
@@ -1876,7 +1869,7 @@
         "id": "free_shipping",
         "label": "Free Shipping",
         "info": "Should match the free shipping threshold configured in Settings > Shipping and delivery for this market — this value is only used to render the progress bar, it does not control actual shipping rates. This setting can be set to a different value per market via the market switcher at the top of the theme editor.",
-        "default": 60
+        "default": 85
       },
       {
         "type": "number",
