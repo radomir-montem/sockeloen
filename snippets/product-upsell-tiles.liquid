@@ -265,8 +265,9 @@
         {%- assign tile_times = 1 -%}
         {%- if upsell_self -%}
           {%- assign tile_pairs = forloop.index | plus: 1 -%}
-          {%- assign tile_times = tile_pairs | divided_by: choice_imgs.size | at_least: 1 -%}
-          {%- assign tile_imgs = choice_imgs.size | minus: 1 | at_most: forloop.index -%}
+          {%- assign tile_colours = choice_labels.size | at_least: 1 -%}
+          {%- assign tile_times = tile_pairs | divided_by: tile_colours | at_least: 1 -%}
+          {%- assign tile_imgs = tile_colours | minus: 1 | at_most: forloop.index | at_least: 1 -%}
         {%- endif -%}
         <button type="button" class="pdp-upsell__tile{% if upsell_default_qty == forloop.index %} is-selected{% endif %}" role="radio" aria-checked="{% if upsell_default_qty == forloop.index %}true{% else %}false{% endif %}" data-qty="{{ forloop.index }}" data-pct="{{ pct }}">
           {%- if forloop.index == upsell_first_qty -%}
