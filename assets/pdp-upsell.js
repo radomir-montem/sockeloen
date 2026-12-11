@@ -8,7 +8,8 @@
 
   function roundHalfEven(x) {
     var f = Math.floor(x), d = x - f;
-    if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1;
+    /* exactly half a cent: Shopify rounds the discount down (measured: 50% of 19,95 = 9,97 off) */
+    if (Math.abs(d - 0.5) < 1e-9) return f;
     return Math.round(x);
   }
   function money(cents, symbol) {
