@@ -24,6 +24,16 @@
                                         smaller sets (empty = "Winter set"). Under it: one line per
                                         product ("Plus <sock>" / "+ <beanie>")
 
+  - custom.upsell_tile_quantities      optional list of numbers, e.g. [2, 5]: only these add-on
+                                        quantities get a tile (default: one tile per percentage)
+
+  Own-colours mode (The Perfect Socks): when custom.upsell_variants holds variants of the main
+  product itself (one per colour), the add-on pieces are the OTHER colours first, then round
+  again (host Mudd: Gravel, Sand, Mudd, Gravel, Sand), all in the size chosen for the main
+  product, without size pickers. [2, 5] with percentages [0, 50, 50, 50, 60] = "2 + 1 free"
+  (one pair per colour) and "3 + 3 free" (two per colour). The tile shows one photo per colour
+  and "x2"; the line under the title counts the pairs.
+
   Tile 0 is the main product alone; tile n adds n pieces of the add-on. Each tile
   shows the main product's photo + n photos of the add-on; the first add-on
   tile carries "Most popular", the last "Best value". Choosing a tile shows
@@ -36,6 +46,7 @@
 {%- endcomment -%}
 {%- liquid
   assign upsell = nil
+  assign upsell_self = false
   assign upsell_choices = product.metafields.custom.upsell_variants.value
   assign upsell_label_list = product.metafields.custom.upsell_labels.value
   comment
@@ -79,6 +90,9 @@
       endif
       if forloop.first
         assign upsell = piece.product
+      endif
+      if piece.product.id == product.id
+        assign upsell_self = true
       endif
       comment
         Per-size fallback: the other backups of this piece travel along, so a
@@ -153,7 +167,14 @@
   assign guide_ids = guide_ids | split: '|'
   assign upsell_pcts = product.metafields.custom.upsell_discount_percentages.value
   assign upsell_label = product.metafields.custom.upsell_label | default: upsell.title
-  assign upsell_default_qty = product.metafields.custom.upsell_default_qty.value | default: upsell_pcts.size
+  assign upsell_tile_qtys = product.metafields.custom.upsell_tile_quantities.value
+  assign upsell_last_qty = upsell_pcts.size
+  assign upsell_first_qty = 1
+  if upsell_tile_qtys != blank
+    assign upsell_last_qty = upsell_tile_qtys | last
+    assign upsell_first_qty = upsell_tile_qtys | first
+  endif
+  assign upsell_default_qty = product.metafields.custom.upsell_default_qty.value | default: upsell_last_qty
   if upsell_default_qty > upsell_pcts.size
     assign upsell_default_qty = upsell_pcts.size
   endif
@@ -206,7 +227,7 @@
 {%- if upsell != blank and choices_json != '' and upsell_pcts.size > 0 -%}
   {{ 'pdp-upsell.css' | asset_url | stylesheet_tag }}
   {%- if settings.bf_enabled -%}{{ 'bf.css' | asset_url | stylesheet_tag }}{%- endif -%}
-  <div class="pdp-upsell" data-pdp-upsell data-host-gid="gid://shopify/Product/{{ product.id }}" data-form="{{ product_form_id }}" data-label="{{ upsell_label | escape }}" data-url="{{ upsell.url }}" data-money="{{ cart.currency.symbol | default: '€' }}" data-host-size="{{ host_size | escape }}" data-host-options='{{ product.options | json }}' data-ship-threshold="{{ ship_threshold }}" data-piece-labels="{{ choice_labels | json | escape }}" data-default-size="{{ settings.upsell_default_size | escape }}" data-size-label="{{ 'products.v2.upsell_size_label' | t: label: '__LABEL__' | escape }}" data-most-chosen="{{ 'products.v2.upsell_most_chosen' | t | escape }}" data-size-guide="{{ 'products.v2.size_guide_link' | t | escape }}" data-guide-ids="{{ guide_ids | json | escape }}">
+  <div class="pdp-upsell" data-pdp-upsell data-host-gid="gid://shopify/Product/{{ product.id }}" data-form="{{ product_form_id }}" data-label="{{ upsell_label | escape }}" data-url="{{ upsell.url }}" data-money="{{ cart.currency.symbol | default: '€' }}" data-host-size="{{ host_size | escape }}" data-host-options='{{ product.options | json }}' data-ship-threshold="{{ ship_threshold }}" data-piece-labels="{{ choice_labels | json | escape }}" data-default-size="{{ settings.upsell_default_size | escape }}" data-size-label="{{ 'products.v2.upsell_size_label' | t: label: '__LABEL__' | escape }}" data-most-chosen="{{ 'products.v2.upsell_most_chosen' | t | escape }}" data-size-guide="{{ 'products.v2.size_guide_link' | t | escape }}" data-guide-ids="{{ guide_ids | json | escape }}"{% if upsell_self %} data-self="true"{% endif %}>
     {%- if settings.bf_enabled -%}
       <div class="pdp-upsell__bf">
         <span class="pdp-upsell__bf-text">
@@ -225,7 +246,7 @@
           <img src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="32" height="32" data-upsell-host-img>
         </span>
         <span class="pdp-upsell__text">
-          <span class="pdp-upsell__title">{{ 'products.v2.upsell_only' | t: product: product.title }}</span>
+          <span class="pdp-upsell__title">{% if upsell_self %}{{ 'products.v2.upsell_self_one' | t }}{% else %}{{ 'products.v2.upsell_only' | t: product: product.title }}{% endif %}</span>
           <span class="pdp-upsell__ship" data-upsell-ship hidden>{{ 'products.v2.upsell_free_shipping' | t }}</span>
         </span>
         <span class="pdp-upsell__price">
@@ -235,26 +256,42 @@
         </span>
       </button>
       {%- for pct in upsell_pcts -%}
+        {%- if upsell_tile_qtys != blank -%}
+          {%- unless upsell_tile_qtys contains forloop.index -%}{%- continue -%}{%- endunless -%}
+        {%- endif -%}
+        {%- assign tile_last = false -%}
+        {%- if forloop.index == upsell_last_qty -%}{%- assign tile_last = true -%}{%- endif -%}
+        {%- assign tile_imgs = forloop.index -%}
+        {%- assign tile_times = 1 -%}
+        {%- if upsell_self -%}
+          {%- assign tile_pairs = forloop.index | plus: 1 -%}
+          {%- assign tile_colours = choice_labels.size | at_least: 1 -%}
+          {%- assign tile_times = tile_pairs | divided_by: tile_colours | at_least: 1 -%}
+          {%- assign tile_imgs = tile_colours | minus: 1 | at_most: forloop.index | at_least: 1 -%}
+        {%- endif -%}
         <button type="button" class="pdp-upsell__tile{% if upsell_default_qty == forloop.index %} is-selected{% endif %}" role="radio" aria-checked="{% if upsell_default_qty == forloop.index %}true{% else %}false{% endif %}" data-qty="{{ forloop.index }}" data-pct="{{ pct }}">
-          {%- if forloop.index == 1 -%}
+          {%- if forloop.index == upsell_first_qty -%}
             <span class="pdp-upsell__badge{% if settings.bf_enabled and settings.bf_tile_badges %} pdp-upsell__badge--bf{% endif %}">{{ tile_badge_popular }}</span>
-          {%- elsif forloop.last -%}
+          {%- elsif tile_last -%}
             <span class="pdp-upsell__badge{% if settings.bf_enabled and settings.bf_tile_badges %} pdp-upsell__badge--bf{% endif %}">{{ tile_badge_value }}</span>
           {%- endif -%}
           <span class="pdp-upsell__dot" aria-hidden="true"></span>
           <span class="pdp-upsell__img" aria-hidden="true">
             <img src="{{ product.featured_image | image_url: width: 96 }}" alt="" width="32" height="32" data-upsell-host-img>
             <span class="pdp-upsell__plus">+</span>
-            {%- for i in (1..forloop.index) -%}
+            {%- for i in (1..tile_imgs) -%}
               {%- assign ci = i | minus: 1 -%}
               {%- if ci >= choice_imgs.size -%}{%- assign ci = choice_imgs.size | minus: 1 -%}{%- endif -%}
               {%- if i > 1 -%}<span class="pdp-upsell__plus pdp-upsell__plus--piece">+</span>{%- endif -%}
               <img src="{{ choice_imgs[ci] }}" alt="" width="32" height="32" loading="lazy" data-upsell-piece-img="{{ i | minus: 1 }}">
             {%- endfor -%}
+            {%- if tile_times > 1 -%}<span class="pdp-upsell__times">&times;{{ tile_times }}</span>{%- endif -%}
           </span>
           <span class="pdp-upsell__text">
-            <span class="pdp-upsell__title">{% if forloop.last %}{{ upsell_title_full }}{% else %}{{ upsell_title_small }}{% endif %}</span>
-            {%- if choice_labels.size > 1 -%}
+            <span class="pdp-upsell__title">{% if tile_last %}{{ upsell_title_full }}{% else %}{{ upsell_title_small }}{% endif %}</span>
+            {%- if upsell_self -%}
+              <span class="pdp-upsell__sub">{{ 'products.v2.upsell_self_sub' | t: count: tile_pairs, each: tile_times }}</span>
+            {%- elsif choice_labels.size > 1 -%}
               {%- comment -%} different products per piece: name them, e.g. "Plus Merino socks + Beanie" {%- endcomment -%}
               {%- assign items = '' -%}
               {%- for i in (1..forloop.index) -%}

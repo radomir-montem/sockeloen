@@ -88,6 +88,7 @@
   background: #f5f5f5;
 }
 .pdp-upsell__plus--piece { margin: 0 1px; }
+.pdp-upsell__times { margin-left: 4px; font-size: 13px; font-weight: 700; color: #1a1a1a; white-space: nowrap; }
 
 /* size pills under the selected tile (sized add-ons such as gloves): same pill language as the
    size picker above, smaller; the row hugs the tile it belongs to */
