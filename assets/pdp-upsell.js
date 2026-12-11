@@ -68,6 +68,23 @@
       });
     });
     var askChoice = choices.length > 1;
+    /* Own-colours mode: the choices are the main product's own colours. Piece i is
+       the next colour after the one chosen for the main product (then round again),
+       in the main product's size, without size pickers. */
+    var selfMode = root.getAttribute('data-self') === 'true';
+    function hostChoiceIndex() {
+      var v = hostVariant();
+      if (!v || !v.options) return -1;
+      return choices.findIndex(function (c) {
+        return c.options.every(function (o, i) { return isSizeName(o.name) || c.fixed.options[i] === v.options[i]; });
+      });
+    }
+    function choiceInStock(c) {
+      var sizes = defaultSizes(c);
+      return c.variants.some(function (v) {
+        return v.available && c.sizeOptions.every(function (o) { return v.options[c.options.indexOf(o)] === sizes[o.name]; });
+      });
+    }
     var state = { root: root, form: form, qty: 0, picks: [], choices: choices };
     states.push(state);
 
@@ -145,6 +162,14 @@
     }
     /* piece i starts on choice i (two pieces = two different products when offered) */
     function defaultPick(i) {
+      if (selfMode) {
+        var start = hostChoiceIndex() + 1 + (i || 0);
+        /* a colour that is sold out in this size is skipped for the next one */
+        for (var k = 0; k < choices.length; k++) {
+          var si = (start + k) % choices.length;
+          if (choiceInStock(choices[si])) return { choice: si, sizes: defaultSizes(choices[si]) };
+        }
+      }
       var ci = Math.min(i || 0, choices.length - 1);
       if (!choices[ci].variants.some(function (v) { return v.available; })) {
         ci = Math.max(0, choices.findIndex(function (c) { return c.variants.some(function (v) { return v.available; }); }));
@@ -262,7 +287,7 @@
     }
     function renderPickers() {
       removePickers();
-      if (!state.qty) return;
+      if (!state.qty || selfMode) return;
       var tile = tiles.find(function (t) { return parseInt(t.getAttribute('data-qty'), 10) === state.qty; });
       if (!tile) return;
       var rows = [];

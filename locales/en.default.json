@@ -211,6 +211,8 @@
       "size_guide_link": "Not sure about your size?",
       "upsell_group": "Add {{ label }}",
       "upsell_only": "{{ product }} only",
+      "upsell_self_one": "1 pair",
+      "upsell_self_sub": "{{ count }} pairs: {{ each }} in each colour",
       "soldout_alt_text": "Please check other color variants of this product, or the similar products below to find what you are looking for.",
       "soldout_alt_text_nosize": "Please check other color variants of this product, or the similar products below to find what you are looking for.",
       "soldout_alt_text_none": "Please check other color variants of this product, or sign up below and we'll email you when it's back.",

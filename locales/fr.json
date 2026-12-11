@@ -159,6 +159,8 @@
       "size_guide_link": "Un doute sur votre taille ?",
       "upsell_group": "Ajouter {{ label }}",
       "upsell_only": "{{ product }} uniquement",
+      "upsell_self_one": "1 paire",
+      "upsell_self_sub": "{{ count }} paires : {{ each }} par couleur",
       "soldout_alt_text": "Découvrez les autres couleurs de ce produit, ou les produits similaires ci-dessous pour trouver ce que vous cherchez.",
       "soldout_alt_text_nosize": "Découvrez les autres couleurs de ce produit, ou les produits similaires ci-dessous pour trouver ce que vous cherchez.",
       "soldout_alt_text_none": "Découvrez les autres couleurs de ce produit, ou inscrivez-vous ci-dessous pour être averti de son retour.",
