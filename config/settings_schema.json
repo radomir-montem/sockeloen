@@ -1640,6 +1640,13 @@
         "id": "upsell_default_size",
         "label": "Fixed preselected size for sized add-ons (optional)",
         "info": "Product page bundle tiles. Empty (recommended) = the add-on size follows the main product's selected size (glove L on a glove page; shoe size 43-45 becomes glove M, 46-48 becomes XL). A value such as 'L' forces that size and marks it 'Most chosen' whenever the main product's size does not match."
+      },
+      {
+        "type": "text",
+        "id": "upsell_photo_match",
+        "label": "Tile photo for own-colour bundles (file name contains)",
+        "default": "slouch",
+        "info": "Bundle tiles where the add-ons are the product's own colours (The Perfect Socks): each colour shows its photo whose file name contains this text (e.g. THE_PERFECT_SOCKS_MUDD_10_SLOUCH_3D.png). Empty, or no match = the colour's first photo."
       }
     ]
   },

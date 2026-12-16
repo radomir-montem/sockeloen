@@ -1845,6 +1845,8 @@
                 };
               </script>
               <script type="application/json" id="ShipPrices-{{ section.id }}">{ {%- for v in product.variants -%}"{{ v.id }}":{{ v.price }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }</script>
+              {%- comment -%} Pre-order list (Rain Overshoes White) emptied 2026-12-16: back to normal shipping. Fill this JSON array with variant ids to show the pre-order line again. {%- endcomment -%}
+              <script type="application/json" id="PreorderVariants-{{ section.id }}">[]</script>
               <div id="shipment-message-v2" class="shipment-container !m-0 product-v2__trust-row product-v2__shipping-row" data-threshold="{{ ship_threshold }}" data-currency="{{ cart.currency.iso_code }}" data-country="{{ localization.country.iso_code }}" data-market="{{ localization.market.handle }}" {{ block.shopify_attributes }}>
                 <svg class="product-v2__shipping-icon" width="39" height="24" viewBox="0 0 39 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect x="0.5" y="0.5" width="38" height="23" rx="3.5" fill="#FFFFFF" stroke="#E0E0E0"/>
@@ -1927,6 +1929,37 @@
 
                   /* ---- free shipping: does the current selection reach the threshold? ---- */
                   var box = document.getElementById('shipment-message-v2');
+                  var preorderIds = [];
+                  try { preorderIds = JSON.parse((document.getElementById('PreorderVariants-{{ section.id }}') || {}).textContent || '[]'); } catch (e) {}
+                  function isPreorderSelected() {
+                    if (!preorderIds.length) return false;
+                    var f = document.querySelector('.product-v2 form[action*="/cart/add"]');
+                    var i = f && f.querySelector('input[name="id"]');
+                    return !!i && preorderIds.indexOf(String(i.value)) !== -1;
+                  }
+                  function preorderText() {
+                    if (isNl) return 'Pre-order: wordt <strong>volgende week</strong> verzonden';
+                    if (isDe) return 'Vorbestellung: Versand <strong>nächste Woche</strong>';
+                    if (isFr) return 'Précommande : expédié <strong>la semaine prochaine</strong>';
+                    return 'Pre-order: ships <strong>next week</strong>';
+                  }
+                  /* same note inside the bundle header (December Bundles); re-applied in case the tiles re-render */
+                  function syncBundleNote() {
+                    var on = isPreorderSelected();
+                    Array.prototype.map.call(document.querySelectorAll('.pdp-upsell__bf-title, .product-v2 .Avada-Volume__HeaderTitle-Text'), function (t) { return t.parentElement; }).forEach(function (h) {
+                      var n = h.querySelector('.preorder-bundle-note');
+                      if (on && !n) {
+                        n = document.createElement('span');
+                        n.className = 'preorder-bundle-note';
+                        n.style.cssText = 'display:block;margin-top:6px;font-size:13px;line-height:1.3;';
+                        n.innerHTML = preorderText();
+                        h.appendChild(n);
+                      } else if (!on && n) {
+                        n.remove();
+                      }
+                    });
+                  }
+                  setInterval(syncBundleNote, 800);
                   /* threshold in euro -> the visitor's currency (Shopify's rate) */
                   var fxRate = (window.Shopify && Shopify.currency && parseFloat(Shopify.currency.rate)) || 1;
                   var threshold = box ? parseFloat(box.getAttribute('data-threshold')) * fxRate : NaN;
@@ -1970,6 +2003,12 @@
                   function render() {
                     var el = document.getElementById('ship-date-text');
                     if (!el) return;
+                    syncBundleNote();
+                    if (isPreorderSelected()) {
+                      el.innerHTML = preorderText();
+                      el.style.display = '';
+                      return;
+                    }
                     /* pre-order variant (snippets/product-preorder.liquid): the ship date, not "ships today" */
                     var po = window.sockeloenPreorder;
                     var poOn = !!(po && po.isPreorder && po.isPreorder());

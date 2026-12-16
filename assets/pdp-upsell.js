@@ -201,6 +201,14 @@
     /* the tile shows the first photo of the selected colour (not the photo
        the visitor happens to be looking at) */
     function renderHostImage() {
+      /* own colours: the main product's photo is its colour's tile photo (e.g. the slouched sock) */
+      if (selfMode) {
+        var hc = choices[hostChoiceIndex()];
+        if (hc && hc.image) {
+          root.querySelectorAll('[data-upsell-host-img]').forEach(function (img) { if (img.getAttribute('src') !== hc.image) img.setAttribute('src', hc.image); });
+          return;
+        }
+      }
       var variantFirst = window.sockeloenVariantFirstImage && window.sockeloenVariantFirstImage();
       if (variantFirst) {
         var vsrc = variantFirst.replace(/width=\d+/, 'width=96');

@@ -4,7 +4,8 @@
   keeps the variants sharing the choice's non-size options and lets the
   customer pick a size when the product has more than one.
   Parameters: variant (the offered variant), host_label (fallback label),
-  fallbacks (optional: the backups' choice JSON, comma-separated, used per size)
+  fallbacks (optional: the backups' choice JSON, comma-separated, used per size),
+  image (optional: the tile photo, instead of the variant's own photo)
 {%- endcomment -%}
 {%- liquid
   assign p = variant.product
@@ -17,7 +18,7 @@
       endif
     endunless
   endfor
-  assign choice_img = variant.image | default: p.featured_image
+  assign choice_img = image | default: variant.image | default: p.featured_image
 -%}
 {
   "id": {{ variant.id }},

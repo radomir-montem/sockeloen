@@ -30,7 +30,8 @@
   Own-colours mode (The Perfect Socks): when custom.upsell_variants holds variants of the main
   product itself (one per colour), the add-on pieces are the OTHER colours first, then round
   again (host Mudd: Gravel, Sand, Mudd, Gravel, Sand), all in the size chosen for the main
-  product, without size pickers. [2, 5] with percentages [0, 50, 50, 50, 60] = "2 + 1 free"
+  product, without size pickers. Tile photo per colour: the colour's photo whose file name contains
+  the theme setting upsell_photo_match (default "slouch"), also for the main product's own photo. [2, 5] with percentages [0, 50, 50, 50, 60] = "2 + 1 free"
   (one pair per colour) and "3 + 3 free" (two per colour). The tile shows one photo per colour
   and "x2"; the line under the title counts the pairs.
 
@@ -58,6 +59,7 @@
   assign choice_labels = ''
   assign upsell_guides = ''
   assign guide_ids = ''
+  assign photo_match = settings.upsell_photo_match | downcase | strip
   if upsell_choices != blank
     for v in upsell_choices
       comment
@@ -117,14 +119,39 @@
           assign fb_json = fb_json | append: fb_one
         endfor
       endif
+      assign img = piece.image | default: piece.product.featured_image
+      comment
+        Own colours (The Perfect Socks): each colour's tile photo is its photo whose
+        file name contains settings.upsell_photo_match (default "slouch": the sock
+        worn slouched), matched on the photo's alt text = the colour name.
+      endcomment
+      if piece.product.id == product.id and photo_match != blank
+        assign piece_colour = ''
+        for popt in piece.product.options_with_values
+          assign popt_name = popt.name | downcase
+          unless popt_name contains 'size' or popt_name contains 'maat' or popt_name contains 'größe' or popt_name contains 'grootte' or popt_name contains 'taille'
+            assign piece_colour = piece.options[forloop.index0] | downcase
+          endunless
+        endfor
+        for m in piece.product.media
+          if m.media_type != 'image'
+            continue
+          endif
+          assign m_alt = m.alt | downcase | strip
+          assign m_src = m.preview_image.src | downcase
+          if m_alt == piece_colour and m_src contains photo_match
+            assign img = m.preview_image
+            break
+          endif
+        endfor
+      endif
       capture one
-        render 'product-upsell-choice-json', variant: piece, fallbacks: fb_json
+        render 'product-upsell-choice-json', variant: piece, fallbacks: fb_json, image: img
       endcapture
       if choices_json != ''
         assign choices_json = choices_json | append: ','
       endif
       assign choices_json = choices_json | append: one
-      assign img = piece.image | default: piece.product.featured_image
       assign choice_imgs = choice_imgs | append: img | image_url: width: 96 | append: '|'
       comment
         a sized add-on (gloves, overshoes) gets its own size guide pop-up, keyed by the choice index
