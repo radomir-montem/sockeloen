@@ -201,14 +201,6 @@
     /* the tile shows the first photo of the selected colour (not the photo
        the visitor happens to be looking at) */
     function renderHostImage() {
-      /* own colours: the main product's photo is its colour's tile photo (e.g. the slouched sock) */
-      if (selfMode) {
-        var hc = choices[hostChoiceIndex()];
-        if (hc && hc.image) {
-          root.querySelectorAll('[data-upsell-host-img]').forEach(function (img) { if (img.getAttribute('src') !== hc.image) img.setAttribute('src', hc.image); });
-          return;
-        }
-      }
       var variantFirst = window.sockeloenVariantFirstImage && window.sockeloenVariantFirstImage();
       if (variantFirst) {
         var vsrc = variantFirst.replace(/width=\d+/, 'width=96');
@@ -304,6 +296,10 @@
         var pick = state.picks[i] || defaultPick(i);
         var c = choices[pick.choice] || choices[0];
         if (!c.sizeOptions.length) continue;
+        /* Socks (shoe-size ranges such as 36-42 / 43-48): no picker. The size is predicted
+           from the main product's size (matchingSize) and follows it when that changes.
+           Letter sizes (gloves, base layers) keep their picker. */
+        if (c.sizeOptions.every(function (o) { return o.values.every(function (val) { return /^\s*\d+\s*[-–\/]\s*\d+\s*$/.test(val); }); })) continue;
         c.sizeOptions.forEach(function (o) {
           var idx = c.options.indexOf(o);
           var hostLabel = currentHostSize();
