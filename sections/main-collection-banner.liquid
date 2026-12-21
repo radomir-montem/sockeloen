@@ -129,8 +129,10 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        {%- if section.settings.poster_blur > 0 %}
         filter: blur({{ section.settings.poster_blur }}px);
         transform: scale(1.2); /* the blur fades at the edges: scaled up so they stay outside the banner */
+        {%- endif %}
       }
       #Banner-{{ section.id }} .banner-poster__grain {
         display: block; /* the theme hides empty divs */
@@ -190,7 +192,9 @@
       {%- if section.settings.poster_line != blank -%}
         <p class="banner-poster__line">{{ section.settings.poster_line | escape | newline_to_br }}</p>
       {%- endif -%}
-      <h2 class="banner-poster__headline">{{ section.settings.poster_headline | default: collection.title | escape | newline_to_br }}</h2>
+      {%- unless section.settings.poster_hide_headline -%}
+        <h2 class="banner-poster__headline">{{ section.settings.poster_headline | default: collection.title | escape | newline_to_br }}</h2>
+      {%- endunless -%}
       {%- if section.settings.poster_brand != blank -%}
         <p class="banner-poster__brand">{{ section.settings.poster_brand | escape }}</p>
       {%- endif -%}
@@ -339,6 +343,12 @@
       "id": "poster_headline",
       "label": "Headline",
       "info": "Empty shows the collection title."
+    },
+    {
+      "type": "checkbox",
+      "id": "poster_hide_headline",
+      "label": "Hide headline",
+      "default": false
     },
     {
       "type": "text",

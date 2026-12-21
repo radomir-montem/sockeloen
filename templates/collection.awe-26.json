@@ -34,11 +34,11 @@
         "cat_3_link": "shopify://products/sockeloen-merino-winter-cycling-socks",
         "video": "shopify://files/videos/copy_DCA8A2FD-CD03-4931-8601-062B99A8E1C3.MOV",
         "poster_style": true,
-        "poster_blur": 32,
-        "poster_grain": 35,
+        "poster_blur": 0,
+        "poster_grain": 0,
         "poster_line": "ALL WEATHER ESSENTIALS '26",
-        "poster_headline": "Rain. Wind. Cold.\nRide anyway.",
-        "poster_brand": "* 75K+ riders keep their hands and feet warm with Sockeloen",
+        "poster_headline": "",
+        "poster_brand": "",
         "poster_mono_font": "roboto_mono_n7",
         "poster_line_size_desktop": 20,
         "poster_line_size_mobile": 13,
@@ -60,7 +60,8 @@
         "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
         "show_text_below": false,
-        "video_mobile": "shopify://files/videos/SOCKELOEN_Beanie3_FULL_4K.mov"
+        "video_mobile": "shopify://files/videos/SOCKELOEN_Beanie3_FULL_4K.mov",
+        "poster_hide_headline": true
       }
     },
     "product-grid": {
