@@ -525,6 +525,13 @@
                       {%- assign variant_first = product.metafields.custom.card_variant -%}
                     {%- endif -%}
                     {%- assign vf_needle = variant_first | downcase | strip -%}
+                    {%- comment -%}
+                      One card per product (swatches): when no rule picks the colour, the card shows the first
+                      colour that is in stock, so a sold-out first colour does not make the card look sold out.
+                    {%- endcomment -%}
+                    {%- if vf_needle == blank and show_color_swatches_for_collection and product.available and product.first_available_variant -%}
+                      {%- assign vf_needle = product.first_available_variant.options[index] | downcase | strip -%}
+                    {%- endif -%}
                     {%- assign vf_done = false -%}
                     {%- comment -%} variant_first_only: the matched colour is the product's only card, without swatches {%- endcomment -%}
                     {%- assign vf_only = false -%}
