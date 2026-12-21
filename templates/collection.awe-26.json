@@ -15,7 +15,7 @@
         "text_baWdMQ": {
           "type": "text",
           "settings": {
-            "text": "end of winter sale",
+            "text": "warm and dry on every ride",
             "text_style": "body"
           }
         }
@@ -25,11 +25,32 @@
       ],
       "custom_css": [],
       "settings": {
+        "show_mobile_cats": true,
+        "cat_1_label": "Overshoes",
+        "cat_1_link": "shopify://collections/cycling-overshoes",
+        "cat_2_label": "Gloves",
+        "cat_2_link": "shopify://collections/cycling-gloves",
+        "cat_3_label": "Winter socks",
+        "cat_3_link": "shopify://products/sockeloen-merino-winter-cycling-socks",
         "video": "shopify://files/videos/copy_DCA8A2FD-CD03-4931-8601-062B99A8E1C3.MOV",
-        "video_mobile": "shopify://files/videos/SOCKELOEN_Beanie3_FULL_4K.mov",
+        "poster_style": true,
+        "poster_blur": 32,
+        "poster_grain": 35,
+        "poster_line": "ALL WEATHER ESSENTIALS '26",
+        "poster_headline": "Rain. Wind. Cold.\nRide anyway.",
+        "poster_brand": "* 75K+ riders keep their hands and feet warm with Sockeloen",
+        "poster_mono_font": "roboto_mono_n7",
+        "poster_line_size_desktop": 20,
+        "poster_line_size_mobile": 13,
+        "poster_headline_size_desktop": 96,
+        "poster_headline_size_mobile": 44,
+        "poster_brand_size_desktop": 20,
+        "poster_brand_size_mobile": 13,
+        "poster_gap_desktop": 44,
+        "poster_gap_mobile": 38,
         "image_overlay_opacity": 0,
         "banner_image_height": 650,
-        "image_height_mobile": 600,
+        "image_height_mobile": 500,
         "adapt_height_first_image": false,
         "show_description": true,
         "desktop_content_position": "middle-center",
@@ -38,11 +59,64 @@
         "color_scheme": "background-1",
         "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
-        "show_text_below": false
+        "show_text_below": false,
+        "video_mobile": "shopify://files/videos/SOCKELOEN_Beanie3_FULL_4K.mov"
       }
     },
     "product-grid": {
       "type": "main-collection-product-grid",
+      "blocks": {
+        "grid_banner_gloves": {
+          "type": "grid_banner",
+          "settings": {
+            "image": "shopify://shop_images/2_neckwarmer.png",
+            "link": "",
+            "line": "ALL WEATHER ESSENTIALS '26",
+            "heading": "Ride anyway",
+            "text_position": "middle",
+            "overlay": 10
+          }
+        },
+        "grid_banner_bjifjK": {
+          "type": "grid_banner",
+          "settings": {
+            "image": "shopify://shop_images/6_knwu_AERO_Shoes_Cover_Del_Crosso_White_1_OUTSIDE_R_3D_87452800-bfb9-4da0-9dfe-9bc8ddf3d6b2_1.png",
+            "link": "shopify://collections/cycling-overshoes",
+            "line": "sockeloen",
+            "heading": "WORN BY CHAMPIONS",
+            "text_position": "middle",
+            "overlay": 20
+          }
+        },
+        "grid_banner_rEpWjT": {
+          "type": "grid_banner",
+          "settings": {
+            "image": "shopify://shop_images/5_entry_glove_4b9e9e9f-2a28-4234-92c4-e150f7ecc0bb.png",
+            "link": "shopify://collections/cycling-gloves",
+            "line": "gloves for every temperature",
+            "heading": "WARM HANDS",
+            "text_position": "middle",
+            "overlay": 0
+          }
+        },
+        "grid_banner_overshoes": {
+          "type": "grid_banner",
+          "settings": {
+            "image": "shopify://shop_images/260911_SOCKELOEN_AW26_ANGUSFRASER_23876.jpg",
+            "link": "shopify://collections/cycling-overshoes",
+            "line": "dry feet all winter",
+            "heading": "OVERSHOES",
+            "text_position": "middle",
+            "overlay": 10
+          }
+        }
+      },
+      "block_order": [
+        "grid_banner_gloves",
+        "grid_banner_bjifjK",
+        "grid_banner_rEpWjT",
+        "grid_banner_overshoes"
+      ],
       "settings": {
         "navigation": "",
         "products_per_page": 24,
@@ -51,10 +125,17 @@
         "smart_mode": "none",
         "smart_limit": 9,
         "smart_days": 91,
-        "force_variant_cards": true,
+        "force_variant_cards": false,
+        "variant_first_only": false,
         "show_sold_out": true,
+        "blur_sold_out": true,
+        "sold_out_blur": 14,
+        "soldout_early_count": 0,
+        "soldout_early_within": 8,
+        "grid_banner_first": 4,
+        "grid_banner_every": 8,
         "disable_image_hover": true,
-        "alternate_second_image": true,
+        "alternate_second_image": false,
         "image_ratio": "portrait",
         "show_secondary_image": true,
         "show_vendor": false,
@@ -70,6 +151,7 @@
     },
     "scroll_reveal_awe": {
       "type": "scroll-reveal-text",
+      "disabled": true,
       "settings": {
         "text": "SOCKELOEN",
         "video_desktop": "shopify://files/videos/SOCKELOEN_Sven2_FULL_4K.mp4",
@@ -140,64 +222,6 @@
         "column_xjJnR3",
         "column_3gnbV8"
       ],
-      "settings": {
-        "eme_banners": true,
-        "scroll_effect": "sticky_label",
-        "grids_on_desktop": true,
-        "height_desktop": 75,
-        "height_mobile": 80
-      }
-    },
-    "two_cols_swap_C8zCQ4": {
-      "type": "two-cols-swap",
-      "blocks": {
-        "column_cnffC9": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/6_winter_gloves.png",
-            "color": "",
-            "text_color": "#ffffff",
-            "font_size": 40,
-            "heading": "",
-            "description": "",
-            "vertical_pos": "justify-center",
-            "horizontal_pos": "items-center",
-            "button_disclaimer": "",
-            "button_text": "shop here",
-            "button_url": "shopify://collections/sockeloen-x-knwu",
-            "button_pos": "mt-0",
-            "mobile_collection": "",
-            "mobile_collection_title": "KNWU x SOCKELOEN",
-            "mobile_collection_limit": 4,
-            "mobile_variant_filter": "KNWU"
-          }
-        },
-        "column_irg7DF": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/5_winter_gloves.png",
-            "color": "#0e112e",
-            "text_color": "#ffffff",
-            "font_size": 40,
-            "heading": "",
-            "description": "",
-            "vertical_pos": "justify-center",
-            "horizontal_pos": "items-center",
-            "button_disclaimer": "",
-            "button_text": "Shop Here",
-            "button_url": "shopify://collections/cycling-gloves",
-            "button_pos": "mt-0",
-            "mobile_collection": "",
-            "mobile_collection_title": "",
-            "mobile_collection_limit": 4,
-            "mobile_variant_filter": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_cnffC9",
-        "column_irg7DF"
-      ],
       "disabled": true,
       "settings": {
         "eme_banners": true,
@@ -209,6 +233,7 @@
     },
     "recently_viewed_awe": {
       "type": "bought-often-together",
+      "disabled": true,
       "name": "Recently viewed",
       "settings": {
         "product_source": "recently_viewed",
@@ -286,7 +311,6 @@
     "product-grid",
     "scroll_reveal_awe",
     "two_cols_swap_7Pb9fx",
-    "two_cols_swap_C8zCQ4",
     "recently_viewed_awe",
     "rich_text_fC8NDW"
   ]
