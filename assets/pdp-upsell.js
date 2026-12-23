@@ -299,7 +299,7 @@
         /* Socks (shoe-size ranges such as 36-42 / 43-48): no picker. The size is predicted
            from the main product's size (matchingSize) and follows it when that changes.
            Letter sizes (gloves, base layers) keep their picker. */
-        if (c.sizeOptions.every(function (o) { return o.values.every(function (val) { return /^\s*\d+\s*[-–\/]\s*\d+\s*$/.test(val); }); })) continue;
+        if (c.sizeOptions.every(function (o) { return o.values.every(function (val) { return /^\s*\d+\s*[-–\/]\s*\d+\s*$|one size/i.test(val); }); })) continue;
         c.sizeOptions.forEach(function (o) {
           var idx = c.options.indexOf(o);
           var hostLabel = currentHostSize();
