@@ -34,7 +34,7 @@
             "button_link_1": "shopify://collections/custom-socks",
             "button_style_secondary_1": false,
             "button_label_2": "BOOK A CALL",
-            "button_link_2": "https://sockeloen-8b3b9d.pipedrive.com/scheduler/bj4bXOc9/custom-call",
+            "button_link_2": "https://sockeloen-8b3b9d.pipedrive.com/scheduler/G9vEwDuO/sockeloen-custom-call",
             "button_style_secondary_2": true
           }
         }
@@ -209,7 +209,7 @@
             "title": "FREE CONSULT",
             "description": "<p>Our custom sock specialists can answere questions about colors, prices, delivery times, materials, samples and everthing else you want to know.</p><p></p><p></p>",
             "button_label": "BOOK A CALL",
-            "button_url": "https://sockeloen-8b3b9d.pipedrive.com/scheduler/pP43qXU9/custom-call",
+            "button_url": "https://sockeloen-8b3b9d.pipedrive.com/scheduler/G9vEwDuO/sockeloen-custom-call",
             "text_align": "center"
           }
         },
@@ -220,7 +220,7 @@
             "opacity": 40,
             "title": "",
             "button_label": "BOOK A CALL",
-            "button_url": "https://sockeloen-8b3b9d.pipedrive.com/scheduler/pP43qXU9/custom-call"
+            "button_url": "https://sockeloen-8b3b9d.pipedrive.com/scheduler/G9vEwDuO/sockeloen-custom-call"
           }
         },
         "4904019c-ebe9-48ae-adae-d8c50c33e729": {
@@ -460,7 +460,7 @@
             "horizontal_pos": "items-center",
             "button_disclaimer": "",
             "button_text": "REQUEST FREE DESIGN",
-            "button_url": "https://custom.sockeloen.nl/en-custom-design-checkout/",
+            "button_url": "https://custom.sockeloen.com/pages/request-free-sock-design",
             "button_pos": "mt-0"
           }
         }
